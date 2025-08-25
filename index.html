@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MNC INFORMATION BOARD</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <canvas id="particle-canvas"></canvas>
+    <div class="background-overlay"></div>
+    <header>
+        <h1>MNC INFORMATION BOARD</h1>
+        <div id="clock"></div>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-button" onclick="openTab('queueTab')">Queue & Assign</button>
+        <button class="tab-button" onclick="openTab('loadingTab')">Dock & Queue Monitoring</button>
+        <button class="tab-button active" onclick="openTab('inboundTab')">Data Monitoring</button>
+    </div>
+
+    <div id="queueTab" class="tab-content">
+        <div class="queue-container">
+            <h2 style="display: none;">Truck Queue</h2>
+            <div class="data-entry">
+                <input type="text" id="clusterNumber" placeholder="CLUSTER #">
+                <input type="text" id="plateNumber" placeholder="Plate Number">
+                <select id="trucker">
+                    <option value="">Select Trucker</option>
+                    <option>PROJECT DREAM</option>
+                    <option>LLEYTON</option>
+                    <option>AIR SPEED</option>
+                    <option>PCL</option>
+                    <option>FAST NGMA</option>
+                    <option>FAST SLZ</option>
+                    <option>FAST SGMA</option>
+                </select>
+                <select id="truckType">
+                    <option value="">Select Truck Type</option>
+                    <option>10 WV</option>
+                    <option>L300</option>
+                </select>
+                <select id="arrivalStatus">
+                    <option value="">Arrival Status</option>
+                    <option>On Time</option>
+                    <option>Late Arrival</option>
+                    <option>Early Arrival</option>
+                </select>
+                <button onclick="addToQueue()">Add</button>
+            </div>
+            <button class="clear-data-btn" onclick="clearQueueData()">Clear Data</button>
+            <button class="call-btn" onclick="initiateCall()">Call Truck</button>
+            <button class="call-btn" onclick="initiateMNCWindowCall()">MNC Window</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Queue #</th>
+                        <th>CLUSTER #</th>
+                        <th>Plate Number</th>
+                        <th>Trucker</th>
+                        <th>Truck Type</th>
+                        <th>Arrival Status</th>
+                        <th>Arrival Time</th>
+                        <th>Waiting Time</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="queueList"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="loadingTab" class="tab-content">
+        <div class="unloading-container">
+            <div class="docks-and-queue">
+                <div class="docks-container">
+                    <h2>Dock Locations</h2>
+                    <div class="dock-row">
+                        <div class="dock" id="dock1">
+                            <div class="dock-header">
+                                <h3><i class="fas fa-warehouse"></i> WHSE Dock 1</h3>
+                                <div class="status-light"></div>
+                            </div>
+                            <div class="dock-content"></div>
+                        </div>
+                        <div class="dock" id="dock2">
+                            <div class="dock-header">
+                                <h3><i class="fas fa-warehouse"></i> WHSE Dock 2</h3>
+                                <div class="status-light"></div>
+                            </div>
+                            <div class="dock-content"></div>
+                        </div>
+                    </div>
+                    <div class="dock-row">
+                        <div class="dock" id="dock3">
+                            <div class="dock-header">
+                                <h3><i class="fas fa-warehouse"></i> WHSE Dock 3</h3>
+                                <div class="status-light"></div>
+                            </div>
+                            <div class="dock-content"></div>
+                        </div>
+                        <div class="dock" id="dock4">
+                            <div class="dock-header">
+                                <h3><i class="fas fa-warehouse"></i> WHSE Dock 4</h3>
+                                <div class="status-light"></div>
+                            </div>
+                            <div class="dock-content"></div>
+                        </div>
+                    </div>
+                    <div class="dock-row">
+                        <div class="dock" id="dock5">
+                            <div class="dock-header">
+                                <h3><i class="fas fa-warehouse"></i> WHSE Dock 5</h3>
+                                <div class="status-light"></div>
+                            </div>
+                            <div class="dock-content"></div>
+                        </div>
+                        <div class="dock" id="dock6">
+                            <div class="dock-header">
+                                <h3><i class="fas fa-warehouse"></i> WHSE Dock 6</h3>
+                                <div class="status-light"></div>
+                            </div>
+                            <div class="dock-content"></div>
+                        </div>
+                    </div>
+                    <div class="dock-row">
+                        <div class="dock" id="dock7">
+                            <div class="dock-header">
+                                <h3><i class="fas fa-warehouse"></i> WHSE Dock 7</h3>
+                                <div class="status-light"></div>
+                            </div>
+                            <div class="dock-content"></div>
+                        </div>
+                        <div class="dock" id="dock8">
+                            <div class="dock-header">
+                                <h3><i class="fas fa-warehouse"></i> WHSE Dock 8</h3>
+                                <div class="status-light"></div>
+                            </div>
+                            <div class="dock-content"></div>
+                        </div>
+                    </div>
+                    <div class="dock-row">
+                        <div class="dock" id="dock9">
+                            <div class="dock-header">
+                                <h3><i class="fas fa-warehouse"></i> WHSE Dock 9</h3>
+                                <div class="status-light"></div>
+                            </div>
+                            <div class="dock-content"></div>
+                        </div>
+                        <div class="dock" id="dock10">
+                            <div class="dock-header">
+                                <h3><i class="fas fa-warehouse"></i> WHSE Dock 10</h3>
+                                <div class="status-light"></div>
+                            </div>
+                            <div class="dock-content"></div>
+                        </div>
+                    </div>
+                    <div class="dock-row">
+                        <div class="dock" id="dock11">
+                            <div class="dock-header">
+                                <h3><i class="fas fa-warehouse"></i> WHSE Dock 11</h3>
+                                <div class="status-light"></div>
+                            </div>
+                            <div class="dock-content"></div>
+                        </div>
+                        <div class="dock" id="dock12">
+                            <div class="dock-header">
+                                <h3><i class="fas fa-warehouse"></i> WHSE Dock 12</h3>
+                                <div class="status-light"></div>
+                            </div>
+                            <div class="dock-content"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="queue-container">
+                    <h2>Queue Line</h2>
+                    <div class="category-filters">
+                        <button class="category-btn active" onclick="filterQueue('all')">All</button>
+                        <button class="category-btn" onclick="filterQueue('wing-van')">Wing Van</button>
+                        <button class="category-btn" onclick="filterQueue('l300')">L300</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Queue #</th>
+                                <th>CLUSTER #</th>
+                                <th>Plate Number</th>
+                                <th>Trucker</th>
+                                <th>Truck Type</th>
+                                <th>Arrival Status</th>
+                                <th>Arrival Time</th>
+                                <th>Waiting Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="queueList"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="inboundTab" class="tab-content active">
+        <div class="inbound-container">
+            <button onclick="clearAllInboundData()">Clear All Data</button>
+            <button class="export-btn" onclick="exportToExcel()">Export to Excel</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>CLUSTER #</th>
+                        <th>Plate Number</th>
+                        <th>Trucker</th>
+                        <th>Truck Type</th>
+                        <th>Arrival Status</th>
+                        <th>Arrival Time</th>
+                        <th>Loading Start</th>
+                        <th>Loading End</th>
+                        <th>Waiting Time</th>
+                        <th>Total Loading Time</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="inboundList"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>MNC Logistics System | Powered by xAI | © 2025 All Rights Reserved</p>
+        <p>System Status: <span class="status-indicator">Operational</span></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<!-- partial -->
+  <script  src="./script.js"></script>
+
+</body>
+</html>
